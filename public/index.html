@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Transparent international trade cost, tax and profitability intelligence.">
+  <title>Meridian Trade Intelligence</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to analysis</a>
+  <header>
+    <div class="brand"><span class="mark">M</span><div>MERIDIAN<small>TRADE INTELLIGENCE</small></div></div>
+    <nav aria-label="Primary"><a class="active" href="#main">Analysis</a><a href="#audit">Audit trail</a><a href="#sources">Data sources</a></nav>
+    <div class="status" id="system-status"><i></i> Systems operational</div>
+  </header>
+
+  <main id="main">
+    <section class="title">
+      <div><p class="eyebrow">TRADE ANALYSIS WORKSPACE</p><h1>Know the full cost before you commit capital.</h1><p>Enter a transaction to calculate landed cost, tax exposure, profitability and break-even pricing.</p></div>
+      <button id="load-demo" class="secondary" type="button">Load demonstration</button>
+    </section>
+
+    <div class="demo"><strong>ESTIMATION TOOL</strong><span>Rates are user-provided. Verify them against an official authority before making a financial decision.</span></div>
+
+    <section class="workspace-grid">
+      <form id="trade-form" class="panel config" novalidate>
+        <div class="panel-head"><div><p class="eyebrow">TRADE CONFIGURATION</p><h2>Transaction inputs</h2></div><span class="badge assumption">USER DATA</span></div>
+        <div id="form-error" class="alert" role="alert" hidden></div>
+        <fieldset>
+          <legend>Shipment</legend>
+          <div class="field-grid">
+            <label>Currency<select name="currency"><option>GBP</option><option>USD</option><option>EUR</option><option>PKR</option><option>AED</option><option>CNY</option></select></label>
+            <label>HS code <span>(optional)</span><input name="hsCode" inputmode="numeric" maxlength="12" placeholder="8471.30"></label>
+            <label>Product cost<input name="productCost" type="number" min="0" step="0.01" required value="50000"></label>
+            <label>Quantity<input name="quantity" type="number" min="1" step="1" required value="100"></label>
+            <label>Freight<input name="freight" type="number" min="0" step="0.01" required value="4200"></label>
+            <label>Insurance<input name="insurance" type="number" min="0" step="0.01" required value="500"></label>
+            <label>Other charges<input name="otherCharges" type="number" min="0" step="0.01" required value="850"></label>
+            <label>Selling price / unit<input name="sellingPrice" type="number" min="0" step="0.01" required value="830"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>User-verified rates</legend>
+          <div class="field-grid">
+            <label>Customs duty (%)<input name="dutyRate" type="number" min="0" max="100" step="0.01" required value="8"></label>
+            <label>Import VAT / GST (%)<input name="taxRate" type="number" min="0" max="100" step="0.01" required value="20"></label>
+          </div>
+          <p class="field-note">Meridian does not guess missing rates. Enter rates sourced from the relevant customs or tax authority.</p>
+        </fieldset>
+        <button class="primary" id="calculate" type="submit"><span>Calculate trade</span><span aria-hidden="true">→</span></button>
+      </form>
+
+      <section class="results" aria-live="polite" aria-busy="false">
+        <div class="metrics" aria-label="Key financial results">
+          <article class="hero-metric"><label>Estimated landed cost</label><strong data-key="landedCost">—</strong><small data-key="perUnit">Complete the inputs to calculate</small></article>
+          <article><label>Tax &amp; duty exposure</label><strong data-key="totalTax">—</strong><small data-key="taxShare">—</small></article>
+          <article><label>Projected profit</label><strong data-key="profit">—</strong><small data-key="margin">—</small></article>
+          <article><label>Break-even price</label><strong data-key="breakEvenPrice">—</strong><small>Per unit</small></article>
+        </div>
+
+        <article class="panel composition">
+          <div class="panel-head"><div><p class="eyebrow">COST COMPOSITION</p><h2>Capital requirement</h2></div><span class="badge estimate">ESTIMATED</span></div>
+          <div class="bar" id="cost-bar" aria-label="Cost composition chart"></div>
+          <div class="legend" id="legend"></div>
+          <div class="total"><span>Total estimated cash requirement<small>Purchase + logistics + customs + taxes</small></span><b data-key="landedCost">—</b></div>
+        </article>
+
+        <aside class="panel risk">
+          <div class="panel-head"><div><p class="eyebrow">TRADE ANALYSIS RISK INDICATOR</p><h2 data-key="complexity">Awaiting analysis</h2></div><span class="badge warn">REVIEW</span></div>
+          <ul id="risk-list"><li><i class="amber"></i><span><b>Rates require verification</b><small>Use current official customs and tax sources.</small></span></li></ul>
+        </aside>
+      </section>
+    </section>
+
+    <section class="panel audit" id="audit" hidden>
+      <div class="panel-head"><div><p class="eyebrow">CALCULATION AUDIT</p><h2>How the landed cost was calculated</h2></div><div><span class="badge estimate" id="confidence">ESTIMATED</span><button id="toggle" class="link" type="button" aria-expanded="true">Hide detail</button></div></div>
+      <div id="steps" class="steps"></div>
+      <footer id="sources"><span>Data version <b id="data-version">—</b></span><span>Engine <b id="engine-version">—</b></span><span>Calculated <b id="time">—</b></span><span>Source <b id="source-title">User-provided rates</b></span></footer>
+    </section>
+  </main>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
